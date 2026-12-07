@@ -1,0 +1,39 @@
+spring:
+  application:
+    name: spring-boot-circuit-breaker-demo
+
+server:
+  port: 8080
+
+management:
+  health:
+    circuitbreakers:
+      enabled: true
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,circuitbreakers,circuitbreakerevents
+  endpoint:
+    health:
+      show-details: always
+
+# With the latest one, YAMl configuration is not present, Programmatic only now
+#resilience4j:
+#  circuitbreaker:
+#    configs:
+#      default:
+#        registerHealthIndicator: true
+#        slidingWindowType: COUNT_BASED
+#        slidingWindowSize: 10
+#        minimumNumberOfCalls: 5
+#        failureRateThreshold: 50
+#        waitDurationInOpenState: 10s
+#        permittedNumberOfCallsInHalfOpenState: 3
+#        automaticTransitionFromOpenToHalfOpenEnabled: true
+#        # Optional: Ignore business validation exceptions so they don't trip the circuit
+#        ignoreExceptions:
+#          - java.lang.IllegalArgumentException
+#    instances:
+#      inventoryService:
+#        baseConfig: default
+
