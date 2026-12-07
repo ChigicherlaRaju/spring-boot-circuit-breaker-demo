@@ -32,8 +32,8 @@ spring-boot-circuit-breaker-demo/
     │   └── resources/
     │       └── application.yaml
     └── test/
-        └── java/com/example/sccbimperative/
-            └── InventoryServiceCircuitBreakerTest.java
+        └── java/com/raju/learning/service/
+            └── InventoryServiceTest.java
 ```
 
 ---
